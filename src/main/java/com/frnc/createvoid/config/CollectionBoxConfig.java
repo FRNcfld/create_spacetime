@@ -35,16 +35,16 @@ public final class CollectionBoxConfig {
 
         MIN_RANGE = builder
                 .comment("Minimum collection cube side length in blocks. Only used while the box is rotating.")
-                .defineInRange("minRange", 3, 0, 64);
+                .defineInRange("minRange", 2, 0, 64);
         MAX_RANGE = builder
                 .comment("Maximum collection cube side length in blocks.")
-                .defineInRange("maxRange", 16, 0, 64);
+                .defineInRange("maxRange", 8, 0, 64);
         SPEED_FOR_MAX_RANGE = builder
                 .comment("RPM at which the collection cube side length reaches maxRange.")
                 .defineInRange("speedForMaxRange", 256, 1, 4096);
         STRESS_IMPACT = builder
                 .comment("Base stress impact at 1 RPM. Create scales this value with the actual speed.")
-                .defineInRange("stressImpact", 4.0D, 0.0D, 1024.0D);
+                .defineInRange("stressImpact", 32.0D, 0.0D, 1024.0D);
         COLLECTION_INTERVAL = builder
                 .comment("Ticks between collection scans.")
                 .defineInRange("collectionInterval", 10, 1, 200);
@@ -53,7 +53,7 @@ public final class CollectionBoxConfig {
                 .defineInRange("transferInterval", 10, 1, 200);
         MAX_ITEMS_PER_CYCLE = builder
                 .comment("Maximum number of items collected or transferred per cycle.")
-                .defineInRange("maxItemsPerCycle", 64, 1, 4096);
+                .defineInRange("maxItemsPerCycle", 1280, 1, 4096);
 
         builder.pop();
         SPEC = builder.build();

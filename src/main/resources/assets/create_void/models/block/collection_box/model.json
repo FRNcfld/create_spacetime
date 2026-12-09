@@ -10,63 +10,68 @@
     },
     "elements": [
         {
-            "name": "GlassShell",
-            "from": [
-                1,
-                1,
-                1
-            ],
-            "to": [
-                15,
-                15,
-                15
-            ],
+            "name": "GlassNorth",
+            "from": [2, 2, 0],
+            "to": [14, 14, 2],
             "faces": {
-                "north": {
-                    "uv": [
-                        0,
-                        0,
-                        16,
-                        16
-                    ],
-                    "texture": "#glass"
-                },
-                "east": {
-                    "uv": [
-                        0,
-                        0,
-                        16,
-                        16
-                    ],
-                    "texture": "#glass"
-                },
-                "south": {
-                    "uv": [
-                        0,
-                        0,
-                        16,
-                        16
-                    ],
-                    "texture": "#glass"
-                },
-                "west": {
-                    "uv": [
-                        0,
-                        0,
-                        16,
-                        16
-                    ],
-                    "texture": "#glass"
-                },
-                "up": {
-                    "uv": [
-                        0,
-                        0,
-                        16,
-                        16
-                    ],
-                    "texture": "#glass"
-                }
+                "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "east": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "west": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "up": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "down": { "uv": [0, 0, 16, 16], "texture": "#glass" }
+            }
+        },
+        {
+            "name": "GlassSouth",
+            "from": [2, 2, 14],
+            "to": [14, 14, 16],
+            "faces": {
+                "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "east": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "west": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "up": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "down": { "uv": [0, 0, 16, 16], "texture": "#glass" }
+            }
+        },
+        {
+            "name": "GlassWest",
+            "from": [0, 2, 2],
+            "to": [2, 14, 14],
+            "faces": {
+                "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "east": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "west": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "up": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "down": { "uv": [0, 0, 16, 16], "texture": "#glass" }
+            }
+        },
+        {
+            "name": "GlassEast",
+            "from": [14, 2, 2],
+            "to": [16, 14, 14],
+            "faces": {
+                "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "east": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "west": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "up": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "down": { "uv": [0, 0, 16, 16], "texture": "#glass" }
+            }
+        },
+        {
+            "name": "GlassTop",
+            "from": [2, 14, 2],
+            "to": [14, 16, 14],
+            "faces": {
+                "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "east": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "west": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "up": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+                "down": { "uv": [0, 0, 16, 16], "texture": "#glass" }
             }
         },
         {
@@ -84,55 +89,55 @@
             "faces": {
                 "north": {
                     "uv": [
-                        6,
-                        14,
-                        10,
+                        0,
+                        0,
+                        16,
                         16
                     ],
-                    "texture": "#port"
+                    "texture": "#frame"
                 },
                 "east": {
-                    "uv": [
-                        6,
-                        14,
-                        10,
-                        16
-                    ],
-                    "texture": "#port"
-                },
-                "south": {
-                    "uv": [
-                        6,
-                        14,
-                        10,
-                        16
-                    ],
-                    "texture": "#port"
-                },
-                "west": {
-                    "uv": [
-                        6,
-                        14,
-                        10,
-                        16
-                    ],
-                    "texture": "#port"
-                },
-                "up": {
-                    "uv": [
-                        6,
-                        6,
-                        10,
-                        10
-                    ],
-                    "texture": "#port"
-                },
-                "down": {
                     "uv": [
                         0,
                         0,
                         16,
                         16
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        2,
+                        2,
+                        14,
+                        14
+                    ],
+                    "texture": "#frame"
+                },
+                "down": {
+                    "uv": [
+                        2,
+                        2,
+                        14,
+                        14
                     ],
                     "texture": "#port"
                 }

@@ -2,7 +2,6 @@ package com.frnc.createvoid.block.entity;
 
 import com.frnc.createvoid.config.CollectionBoxConfig;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.content.logistics.filter.FilterItem;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.item.ItemHelper;
@@ -120,8 +119,9 @@ public class CollectionBoxBlockEntity extends KineticBlockEntity {
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
-        filter = new FilteringBehaviour(this, new CollectionBoxFilterSlot())
-                .withPredicate(stack -> stack.isEmpty() || stack.getItem() instanceof FilterItem);
+        // 允许任意物品作为过滤器：普通物品按物品本身匹配，
+        // Create 的过滤器仍按它自己的规则匹配（标签、NBT、数量等）。
+        filter = new CollectionBoxFilteringBehaviour(this, new CollectionBoxFilterSlot());
         behaviours.add(filter);
     }
 

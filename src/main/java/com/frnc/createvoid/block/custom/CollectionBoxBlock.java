@@ -2,10 +2,11 @@ package com.frnc.createvoid.block.custom;
 
 import com.frnc.createvoid.block.entity.CollectionBoxBlockEntity;
 import com.frnc.createvoid.block.entity.ModBlockEntities;
-import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
+import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,46 +17,47 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * 收集箱：竖直旋转轴、水平朝向的动力机器。
+ * 收集箱：可像 Create 鼓风机一样在游戏内调整到六个方向。
  * <p>
- * 竖直旋转轴（{@link Direction.Axis#Y}）负责传递应力；水平朝向决定顶部
- * 过滤物品的朝向。动力从底部接入，与磨石等 Create 机器一致。
+ * {@code FACING} 表示<b>应力输入面</b>的方向；模型按输入面朝下制作，
+ * blockstate 参考鼓风机的方式旋转模型。扳手可循环调整六个方向，
+ * 旋转轴始终沿输入面法线。
  * </p>
  */
-public class CollectionBoxBlock extends HorizontalKineticBlock implements IBE<CollectionBoxBlockEntity> {
+public class CollectionBoxBlock extends DirectionalKineticBlock implements IBE<CollectionBoxBlockEntity> {
 
     public CollectionBoxBlock(Properties properties) {
         super(properties);
     }
 
+    /**
+     * 放置时优先让输入面朝向相邻的传动轴；没有相邻动力时按玩家朝向决定。
+     * <p>与鼓风机不同：鼓风机的 {@code FACING} 是出风口，输入在反向；
+     * 这里的 {@code FACING} 本身就是输入面，因此取 {@code preferred}，
+     * 而不是它的反向。</p>
+     */
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        Direction preferred = getPreferredFacing(context);
+        if (preferred != null) {
+            return defaultBlockState().setValue(FACING, preferred);
+        }
+        Direction nearest = context.getNearestLookingDirection();
+        return defaultBlockState().setValue(FACING,
+                context.getPlayer() != null && context.getPlayer().isShiftKeyDown()
+                        ? nearest : nearest.getOpposite());
+    }
+
     @Override
     public Direction.Axis getRotationAxis(BlockState state) {
-        return Direction.Axis.Y;
+        return state.getValue(FACING).getAxis();
     }
 
     @Override
     public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
-        return face == Direction.DOWN;
+        return face == state.getValue(FACING);
     }
 
-    /**
-     * 任意面用扳手都能旋转水平朝向。
-     * <p>
-     * Create 的默认实现只在上下两面旋转水平朝向；收集箱的朝向不影响机械
-     * 功能，从侧面扳动也应当能转向。这里始终绕 Y 轴顺时针旋转，不会把
-     * 水平朝向设成竖直方向。
-     * </p>
-     */
-    @Override
-    public BlockState getRotatedBlockState(BlockState state, Direction targetedFace) {
-        return state.setValue(HORIZONTAL_FACING,
-                state.getValue(HORIZONTAL_FACING).getClockWise(Direction.Axis.Y));
-    }
-
-    /**
-     * 相邻的两个收集箱之间跳过接缝面，避免黄铜边框在方块边界处出现
-     * z-fighting / 暗缝；与实体万象的处理方式一致。
-     */
     @Override
     public boolean skipRendering(BlockState state, BlockState adjacentState, Direction side) {
         return adjacentState.is(this) || super.skipRendering(state, adjacentState, side);

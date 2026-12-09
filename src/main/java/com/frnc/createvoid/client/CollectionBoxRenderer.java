@@ -1,6 +1,7 @@
 package com.frnc.createvoid.client;
 
 import com.frnc.createvoid.CreateVoid;
+import com.frnc.createvoid.block.custom.CollectionBoxBlock;
 import com.frnc.createvoid.block.entity.CollectionBoxBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -52,16 +53,32 @@ public class CollectionBoxRenderer extends SafeBlockEntityRenderer<CollectionBox
     @Override
     protected void renderSafe(CollectionBoxBlockEntity be, float partialTicks, PoseStack ms,
                               MultiBufferSource buffer, int light, int overlay) {
-        float shaftAngle = KineticBlockEntityRenderer.getAngleForBe(be, be.getBlockPos(), Direction.Axis.Y);
-        SuperByteBuffer shaft = CachedBuffers.partial(
-                CollectionBoxPartialModels.SHAFT_EIGHTH, be.getBlockState());
-        KineticBlockEntityRenderer.kineticRotationTransform(shaft, be, Direction.Axis.Y, shaftAngle, light)
-                .renderInto(ms, buffer.getBuffer(RenderType.solid()));
-
+        renderInputShaft(be, ms, buffer, light);
         renderPyramid(be, partialTicks, ms, buffer, light);
         renderGlowDots(be, ms, buffer);
 
         FilteringRenderer.renderOnBlockEntity(be, partialTicks, ms, buffer, light, overlay);
+    }
+
+    /**
+     * 根据 {@code FACING} 把 1/8 节传动杆旋转到应力输入面。
+     * <p>做法与 Create 鼓风机的输入轴一致：短杆模型按“朝南”制作，
+     * 用 {@link CachedBuffers#partialFacing} 把它转到输入面，再用
+     * {@link KineticBlockEntityRenderer#standardKineticRotationTransform}
+     * 按方块自身的旋转轴和标准角度旋转。</p>
+     * <p>这里必须保留 Create 的“位置旋转偏移”（半格位置额外 +22.5°）：
+     * 相邻的 Create 传动杆也是按带偏移的角度渲染的。如果把它减掉，短杆的
+     * 方形截面会和贴在一起的外部传动杆错开 22.5°，接缝处露出棱角，
+     * 看起来“插不进去”。</p>
+     */
+    private static void renderInputShaft(CollectionBoxBlockEntity be, PoseStack ms,
+                                         MultiBufferSource buffer, int light) {
+        Direction facing = be.getBlockState().getValue(CollectionBoxBlock.FACING);
+        SuperByteBuffer shaft = CachedBuffers.partialFacing(
+                CollectionBoxPartialModels.SHAFT_EIGHTH, be.getBlockState(), facing);
+
+        KineticBlockEntityRenderer.standardKineticRotationTransform(shaft, be, light)
+                .renderInto(ms, buffer.getBuffer(RenderType.solid()));
     }
 
     private static void renderPyramid(CollectionBoxBlockEntity be, float partialTicks,

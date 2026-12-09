@@ -13,36 +13,50 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 收集箱顶部的过滤槽。
+ * 收集箱的过滤槽。
  * <p>
- * 位置参考 Create 的存量转信器（{@code StockpileSwitch} /
- * {@code FilteredDetectorFilterSlot}）：过滤器放在机器顶面，物品的朝向
- * 随方块水平朝向旋转。
+ * 输入面可以朝六个方向，但过滤槽始终放在一个与输入轴垂直、且方便点击的面上：
+ * 输入面不是朝上时放在顶面；输入面朝上时放在北面。位置和物品朝向参考
+ * Create 的存量转信器（{@code FilteredDetectorFilterSlot}）。
  * </p>
  * <p>
  * 使用固定的 {@link ValueBoxTransform} 而不是 {@link ValueBoxTransform.Sided}：
  * {@code FilteringRenderer} 对普通 {@code FilteringBehaviour} 不会主动调用
  * {@code fromSide}，Sided 槽会在默认的 UP 面上判定失败，导致过滤虚影不渲染。
- * 这里直接复刻 UP 面的偏移与旋转，并叠加存量转信器同款的 Z 轴朝向修正。
  * </p>
  */
 public class CollectionBoxFilterSlot extends ValueBoxTransform {
 
-    /** 顶面中心、略微向内（与 Sided 的 UP 槽约定一致）。 */
-    private static final Vec3 TOP_OFFSET = VecHelper.voxelSpace(8, 15.5f, 8);
-
     @Override
     public Vec3 getLocalOffset(LevelAccessor level, BlockPos pos, BlockState state) {
-        return TOP_OFFSET;
+        Direction face = filterFace(state);
+        Vec3 location = VecHelper.voxelSpace(8, 8, 15.5);
+        location = VecHelper.rotateCentered(location, AngleHelper.horizontalAngle(face), Direction.Axis.Y);
+        location = VecHelper.rotateCentered(location, AngleHelper.verticalAngle(face), Direction.Axis.X);
+        return location;
     }
 
     @Override
     public void rotate(LevelAccessor level, BlockPos pos, BlockState state, PoseStack ms) {
-        Direction facing = state.getValue(CollectionBoxBlock.HORIZONTAL_FACING);
-        // 顶面：先按 Sided(UP) 放平，再按朝向旋转物品
+        Direction face = filterFace(state);
+        float yRot = AngleHelper.horizontalAngle(face) + 180;
+        float xRot = face == Direction.UP ? 90 : face == Direction.DOWN ? 270 : 0;
         TransformStack.of(ms)
-                .rotateYDegrees(180)
-                .rotateXDegrees(90)
-                .rotateZDegrees(-AngleHelper.horizontalAngle(facing) + 180);
+                .rotateYDegrees(yRot)
+                .rotateXDegrees(xRot);
+
+        // 顶面过滤槽：像存量转信器一样按输入面的水平朝向对齐物品
+        if (face == Direction.UP) {
+            Direction input = state.getValue(CollectionBoxBlock.FACING);
+            if (input.getAxis().isHorizontal()) {
+                TransformStack.of(ms)
+                        .rotateZDegrees(-AngleHelper.horizontalAngle(input) + 180);
+            }
+        }
+    }
+
+    private static Direction filterFace(BlockState state) {
+        Direction input = state.getValue(CollectionBoxBlock.FACING);
+        return input == Direction.UP ? Direction.NORTH : Direction.UP;
     }
 }
