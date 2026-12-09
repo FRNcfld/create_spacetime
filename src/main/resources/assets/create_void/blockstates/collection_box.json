@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=south": { "model": "create_void:block/collection_box/model" },
+    "facing=west": { "model": "create_void:block/collection_box/model", "y": 90 },
+    "facing=north": { "model": "create_void:block/collection_box/model", "y": 180 },
+    "facing=east": { "model": "create_void:block/collection_box/model", "y": 270 }
+  }
+}

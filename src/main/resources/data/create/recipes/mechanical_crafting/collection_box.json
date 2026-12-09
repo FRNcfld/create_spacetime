@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "key": {
+    "A": {
+      "item": "create:brass_casing"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:sturdy_sheet"
+    },
+    "D": {
+      "item": "minecraft:ender_pearl"
+    },
+    "E": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "ABBBA",
+    "BCDCB",
+    "BDEDB",
+    "BCDCB",
+    "ABBBA"
+  ],
+  "result": {
+    "count": 1,
+    "item": "create_void:collection_box"
+  }
+}

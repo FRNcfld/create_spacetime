@@ -3,6 +3,8 @@ package com.frnc.createvoid.Events;
 import com.frnc.createvoid.CreateVoid;
 import com.frnc.createvoid.block.ModBlocks;
 import com.frnc.createvoid.block.entity.ModBlockEntities;
+import com.frnc.createvoid.client.CollectionBoxPartialModels;
+import com.frnc.createvoid.client.CollectionBoxRenderer;
 import com.frnc.createvoid.client.EntityMyriadRenderer;
 import com.frnc.createvoid.fluid.ModFluids;
 import com.frnc.createvoid.gui.ModMenuTypes;
@@ -52,6 +54,9 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
+        // 必须在模型烘焙前触碰这个类，否则 PartialModel 会解析成缺失模型
+        CollectionBoxPartialModels.init();
+
         event.enqueueWork(() -> {
             // 设置流体渲染为不透明（粘稠质感）
             ItemBlockRenderTypes.setRenderLayer(ModFluids.KELP_GEL.get(), RenderType.solid());
@@ -64,6 +69,8 @@ public class ClientEvents {
             // 实体万象（含分选变体）使用自己的 cutout 连接玻璃
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.ENTITY_MYRIAD.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.ENTITY_MYRIAD_SORTING.get(), RenderType.cutout());
+            // 收集箱的黄铜框架 + 玻璃外壳需要 translucent
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.COLLECTION_BOX.get(), RenderType.translucent());
             // 注册 Crafter 界面
             MenuScreens.register(ModMenuTypes.CRAFTER_3X3.get(), CrafterScreen::new);
 
@@ -71,6 +78,7 @@ public class ClientEvents {
             // 具体文本在 lang 的 <block id>.tooltip.summary 中，格式与 Create 元件一致。
             registerDescription(ModBlocks.ENTITY_MYRIAD.get().asItem());
             registerDescription(ModBlocks.ENTITY_MYRIAD_SORTING.get().asItem());
+            registerDescription(ModBlocks.COLLECTION_BOX.get().asItem());
         });
     }
 
@@ -88,6 +96,7 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.ENTITY_MYRIAD.get(), EntityMyriadRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.COLLECTION_BOX.get(), CollectionBoxRenderer::new);
     }
 
     /**

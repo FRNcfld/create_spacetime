@@ -26,6 +26,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.COPPER_MACHINE.get());
                         output.accept(ModBlocks.BRASS_MACHINE.get());
                         output.accept(ModBlocks.REDSTONE_MACHINE.get());
+                        output.accept(ModBlocks.COLLECTION_BOX.get());
                         output.accept(ModBlocks.CRAFTER.get());
                         output.accept(ModBlocks.ENTITY_MYRIAD.get());
                         output.accept(ModBlocks.ENTITY_MYRIAD_SORTING.get());

@@ -50,6 +50,10 @@ public final class VoxelShapes {
     //自动合成器
     public static final VoxelShape CRAFTER = box(0,0,0,16,16,16);
 
+    // 收集箱：完整立方体碰撞箱。顶部的凹槽与旋转收集口只是模型表现，
+    // 碰撞保持实心，便于在顶部放置箱子 / 漏斗等相邻容器。
+    public static final VoxelShape COLLECTION_BOX = box(0, 0, 0, 16, 16, 16);
+
     private static VoxelShape box(double x1, double y1, double z1, double x2, double y2, double z2) {
         return Shapes.box(x1 / 16.0, y1 / 16.0, z1 / 16.0, x2 / 16.0, y2 / 16.0, z2 / 16.0);
     }

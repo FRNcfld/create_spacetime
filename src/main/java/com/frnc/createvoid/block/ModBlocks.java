@@ -8,10 +8,12 @@ import com.frnc.createvoid.portal.VoidPortal;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -23,6 +25,13 @@ import java.util.function.Supplier;
 public class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, CreateVoid.MOD_ID);
+
+    /**
+     * 收集箱的暗紫绿色地图色。
+     * <p>原版 MapColor 构造函数是私有的；通过 accesstransformer.cfg 放开后，
+     * 使用当前版本未占用的 62 号 id 注册自定义颜色。62/63 在 1.20.1 中是空位。</p>
+     */
+    private static final MapColor DARK_PURPLE_GREEN = new MapColor(62, 0x3A2F4A);
 
     public static final RegistryObject<Block> ANDESITE_MACHINE =
             registerBlock("andesite_machine", () -> new AndesiteMachineBlock(BlockBehaviour.Properties.of()
@@ -51,6 +60,20 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
                     .strength(0.5f, 3.0f)));
+
+    /**
+     * 收集箱：竖直旋转轴、水平朝向的动力机器。
+     * <p>
+     * 基础属性沿用 Create 的黄铜机壳（安山岩强度等），音效使用 Create 机械元件的
+     * 石头音效，地图色为暗紫绿色；但只能用镐采集，斧头无法获得掉落物。
+     * 额外加 {@code noOcclusion} 以正确渲染玻璃外壳。
+     * </p>
+     */
+    public static final RegistryObject<Block> COLLECTION_BOX =
+            registerBlock("collection_box", () -> new CollectionBoxBlock(BlockBehaviour.Properties.copy(Blocks.ANDESITE)
+                    .sound(SoundType.STONE)
+                    .mapColor(DARK_PURPLE_GREEN)
+                    .noOcclusion()));
 
     /**
      * 虚空传送门方块。

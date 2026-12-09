@@ -22,6 +22,11 @@ public class ModBlockEntities {
                             ModBlocks.ENTITY_MYRIAD.get(),
                             ModBlocks.ENTITY_MYRIAD_SORTING.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<CollectionBoxBlockEntity>> COLLECTION_BOX =
+            BLOCK_ENTITY_TYPES.register("collection_box", () ->
+                    BlockEntityType.Builder.of(CollectionBoxBlockEntity::new,
+                            ModBlocks.COLLECTION_BOX.get()).build(null));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITY_TYPES.register(eventBus);
     }

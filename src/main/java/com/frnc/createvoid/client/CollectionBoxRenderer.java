@@ -1,0 +1,193 @@
+package com.frnc.createvoid.client;
+
+import com.frnc.createvoid.CreateVoid;
+import com.frnc.createvoid.block.entity.CollectionBoxBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringRenderer;
+import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
+import net.createmod.catnip.render.CachedBuffers;
+import net.createmod.catnip.render.SuperByteBuffer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
+
+import java.util.List;
+
+/**
+ * 收集箱的方块实体渲染：
+ * <ul>
+ *   <li>底部应力输入面的 1/8 节短传动杆；</li>
+ *   <li>玻璃外壳内部随转速旋转的正三棱锥；</li>
+ *   <li>工作时随机出现/消失的亮紫色光点；</li>
+ *   <li>顶部的 Create 过滤槽虚影。</li>
+ * </ul>
+ */
+public class CollectionBoxRenderer extends SafeBlockEntityRenderer<CollectionBoxBlockEntity> {
+
+    private static final ResourceLocation PYRAMID_SPRITE =
+            CreateVoid.id("block/collection_box/pyramid");
+
+    private static final RenderType PYRAMID_RENDER_TYPE =
+            RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS);
+
+    private static final ResourceLocation GLOW_TEXTURE =
+            new ResourceLocation(CreateVoid.MOD_ID, "textures/block/collection_box/glow.png");
+
+    private static final RenderType GLOW_RENDER_TYPE =
+            RenderType.entityTranslucentEmissive(GLOW_TEXTURE);
+
+    public CollectionBoxRenderer(BlockEntityRendererProvider.Context context) {
+    }
+
+    @Override
+    protected void renderSafe(CollectionBoxBlockEntity be, float partialTicks, PoseStack ms,
+                              MultiBufferSource buffer, int light, int overlay) {
+        float shaftAngle = KineticBlockEntityRenderer.getAngleForBe(be, be.getBlockPos(), Direction.Axis.Y);
+        SuperByteBuffer shaft = CachedBuffers.partial(
+                CollectionBoxPartialModels.SHAFT_EIGHTH, be.getBlockState());
+        KineticBlockEntityRenderer.kineticRotationTransform(shaft, be, Direction.Axis.Y, shaftAngle, light)
+                .renderInto(ms, buffer.getBuffer(RenderType.solid()));
+
+        renderPyramid(be, partialTicks, ms, buffer, light);
+        renderGlowDots(be, ms, buffer);
+
+        FilteringRenderer.renderOnBlockEntity(be, partialTicks, ms, buffer, light, overlay);
+    }
+
+    private static void renderPyramid(CollectionBoxBlockEntity be, float partialTicks,
+                                      PoseStack ms, MultiBufferSource buffer, int light) {
+        ms.pushPose();
+        ms.translate(0.5D, 0.5D, 0.5D);
+        ms.mulPose(Axis.YP.rotationDegrees(be.getPyramidYaw(partialTicks)));
+        ms.mulPose(Axis.XP.rotationDegrees(be.getPyramidTilt(partialTicks)));
+        ms.mulPose(Axis.ZP.rotationDegrees(be.getPyramidRoll(partialTicks)));
+
+        TextureAtlasSprite sprite = Minecraft.getInstance()
+                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(PYRAMID_SPRITE);
+        float u0 = sprite.getU0();
+        float v0 = sprite.getV0();
+        float u1 = sprite.getU1();
+        float v1 = sprite.getV1();
+        float um = (u0 + u1) * 0.5F;
+
+        VertexConsumer vc = buffer.getBuffer(PYRAMID_RENDER_TYPE);
+        PoseStack.Pose pose = ms.last();
+
+        float radius = 0.27F;
+        // 质心位于原点：topY + 3 * baseY = 0，旋转时中心点保持不动
+        float topY = 0.315F;
+        float baseY = -0.105F;
+        float b0x = radius;
+        float b0z = 0.0F;
+        float b1x = -radius * 0.5F;
+        float b1z = radius * 0.8660254F;
+        float b2x = -radius * 0.5F;
+        float b2z = -radius * 0.8660254F;
+
+        quad(vc, pose, light, u0, v0, u1, um, v1,
+                0.0F, topY, 0.0F, b0x, baseY, b0z, b1x, baseY, b1z);
+        quad(vc, pose, light, u0, v0, u1, um, v1,
+                0.0F, topY, 0.0F, b1x, baseY, b1z, b2x, baseY, b2z);
+        quad(vc, pose, light, u0, v0, u1, um, v1,
+                0.0F, topY, 0.0F, b2x, baseY, b2z, b0x, baseY, b0z);
+        quad(vc, pose, light, u0, v0, u1, um, v1,
+                b0x, baseY, b0z, b1x, baseY, b1z, b2x, baseY, b2z);
+
+        ms.popPose();
+
+        if (buffer instanceof MultiBufferSource.BufferSource bufferSource) {
+            bufferSource.endBatch(PYRAMID_RENDER_TYPE);
+        }
+    }
+
+    private static void renderGlowDots(CollectionBoxBlockEntity be,
+                                       PoseStack ms, MultiBufferSource buffer) {
+        List<CollectionBoxBlockEntity.GlowDot> dots = be.getGlowDots();
+        if (dots.isEmpty()) {
+            return;
+        }
+
+        VertexConsumer vc = buffer.getBuffer(GLOW_RENDER_TYPE);
+        for (CollectionBoxBlockEntity.GlowDot dot : dots) {
+            float alpha = dot.getAlpha();
+            if (alpha <= 0.01F) {
+                continue;
+            }
+            int colorAlpha = (int) (200.0F * alpha);
+            if (colorAlpha <= 0) {
+                continue;
+            }
+
+            float size = dot.size;
+            ms.pushPose();
+            ms.translate(dot.x, dot.y, dot.z);
+            PoseStack.Pose pose = ms.last();
+
+            glowVertex(vc, pose, -size, -size, 0.0F, 0.0F, 0.0F, colorAlpha);
+            glowVertex(vc, pose, size, -size, 0.0F, 1.0F, 0.0F, colorAlpha);
+            glowVertex(vc, pose, size, size, 0.0F, 1.0F, 1.0F, colorAlpha);
+            glowVertex(vc, pose, -size, size, 0.0F, 0.0F, 1.0F, colorAlpha);
+
+            glowVertex(vc, pose, -size, 0.0F, -size, 0.0F, 0.0F, colorAlpha);
+            glowVertex(vc, pose, size, 0.0F, -size, 1.0F, 0.0F, colorAlpha);
+            glowVertex(vc, pose, size, 0.0F, size, 1.0F, 1.0F, colorAlpha);
+            glowVertex(vc, pose, -size, 0.0F, size, 0.0F, 1.0F, colorAlpha);
+
+            glowVertex(vc, pose, 0.0F, -size, -size, 0.0F, 0.0F, colorAlpha);
+            glowVertex(vc, pose, 0.0F, size, -size, 1.0F, 0.0F, colorAlpha);
+            glowVertex(vc, pose, 0.0F, size, size, 1.0F, 1.0F, colorAlpha);
+            glowVertex(vc, pose, 0.0F, -size, size, 0.0F, 1.0F, colorAlpha);
+
+            ms.popPose();
+        }
+
+        if (buffer instanceof MultiBufferSource.BufferSource bufferSource) {
+            bufferSource.endBatch(GLOW_RENDER_TYPE);
+        }
+    }
+
+    private static void glowVertex(VertexConsumer vc, PoseStack.Pose pose,
+                                   float x, float y, float z,
+                                   float u, float v, int alpha) {
+        vc.vertex(pose.pose(), x, y, z)
+                .color(235, 140, 255, alpha)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .normal(pose.normal(), 0.0F, 1.0F, 0.0F)
+                .endVertex();
+    }
+
+    private static void quad(VertexConsumer vc, PoseStack.Pose pose, int light,
+                             float u0, float v0, float u1, float um, float v1,
+                             float x1, float y1, float z1,
+                             float x2, float y2, float z2,
+                             float x3, float y3, float z3) {
+        vertex(vc, pose, light, x1, y1, z1, u0, v0);
+        vertex(vc, pose, light, x2, y2, z2, u1, v0);
+        vertex(vc, pose, light, x3, y3, z3, um, v1);
+        vertex(vc, pose, light, x3, y3, z3, um, v1);
+    }
+
+    private static void vertex(VertexConsumer vc, PoseStack.Pose pose, int light,
+                               float x, float y, float z, float u, float v) {
+        vc.vertex(pose.pose(), x, y, z)
+                .color(255, 255, 255, 255)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(light)
+                .normal(pose.normal(), 0.0F, 1.0F, 0.0F)
+                .endVertex();
+    }
+}

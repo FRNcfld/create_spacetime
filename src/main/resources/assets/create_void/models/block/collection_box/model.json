@@ -1,0 +1,1002 @@
+{
+    "format_version": "26.3",
+    "credit": "Made with Blockbench",
+    "parent": "create_void:block/machine",
+    "textures": {
+        "particle": "create_void:block/collection_box/frame",
+        "frame": "create_void:block/collection_box/frame",
+        "glass": "create_void:block/collection_box/glass",
+        "port": "create_void:block/collection_box/port"
+    },
+    "elements": [
+        {
+            "name": "GlassShell",
+            "from": [
+                1,
+                1,
+                1
+            ],
+            "to": [
+                15,
+                15,
+                15
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#glass"
+                },
+                "east": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#glass"
+                },
+                "south": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#glass"
+                },
+                "west": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#glass"
+                },
+                "up": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#glass"
+                }
+            }
+        },
+        {
+            "name": "StressPort",
+            "from": [
+                2,
+                1,
+                2
+            ],
+            "to": [
+                14,
+                2,
+                14
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        6,
+                        14,
+                        10,
+                        16
+                    ],
+                    "texture": "#port"
+                },
+                "east": {
+                    "uv": [
+                        6,
+                        14,
+                        10,
+                        16
+                    ],
+                    "texture": "#port"
+                },
+                "south": {
+                    "uv": [
+                        6,
+                        14,
+                        10,
+                        16
+                    ],
+                    "texture": "#port"
+                },
+                "west": {
+                    "uv": [
+                        6,
+                        14,
+                        10,
+                        16
+                    ],
+                    "texture": "#port"
+                },
+                "up": {
+                    "uv": [
+                        6,
+                        6,
+                        10,
+                        10
+                    ],
+                    "texture": "#port"
+                },
+                "down": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#port"
+                }
+            }
+        },
+        {
+            "name": "PostNW",
+            "from": [
+                0,
+                0,
+                0
+            ],
+            "to": [
+                2,
+                16,
+                2
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "north"
+                },
+                "east": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "west"
+                },
+                "up": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "up"
+                },
+                "down": {
+                    "uv": [
+                        0,
+                        14,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "down"
+                }
+            }
+        },
+        {
+            "name": "PostNE",
+            "from": [
+                14,
+                0,
+                0
+            ],
+            "to": [
+                16,
+                16,
+                2
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "north"
+                },
+                "east": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "east"
+                },
+                "south": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "up"
+                },
+                "down": {
+                    "uv": [
+                        14,
+                        14,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "down"
+                }
+            }
+        },
+        {
+            "name": "PostSW",
+            "from": [
+                0,
+                0,
+                14
+            ],
+            "to": [
+                2,
+                16,
+                16
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "east": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "south"
+                },
+                "west": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "west"
+                },
+                "up": {
+                    "uv": [
+                        0,
+                        14,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "up"
+                },
+                "down": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "down"
+                }
+            }
+        },
+        {
+            "name": "PostSE",
+            "from": [
+                14,
+                0,
+                14
+            ],
+            "to": [
+                16,
+                16,
+                16
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "east": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "east"
+                },
+                "south": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "south"
+                },
+                "west": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        14,
+                        14,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "up"
+                },
+                "down": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "down"
+                }
+            }
+        },
+        {
+            "name": "TopNorth",
+            "from": [
+                2,
+                14,
+                0
+            ],
+            "to": [
+                14,
+                16,
+                2
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "north"
+                },
+                "east": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "up"
+                },
+                "down": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame"
+                }
+            }
+        },
+        {
+            "name": "TopSouth",
+            "from": [
+                2,
+                14,
+                14
+            ],
+            "to": [
+                14,
+                16,
+                16
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "east": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "south"
+                },
+                "west": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "up"
+                },
+                "down": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame"
+                }
+            }
+        },
+        {
+            "name": "TopWest",
+            "from": [
+                0,
+                14,
+                2
+            ],
+            "to": [
+                2,
+                16,
+                14
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "east": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "west"
+                },
+                "up": {
+                    "uv": [
+                        0,
+                        2,
+                        2,
+                        14
+                    ],
+                    "texture": "#frame",
+                    "cullface": "up"
+                },
+                "down": {
+                    "uv": [
+                        0,
+                        2,
+                        2,
+                        14
+                    ],
+                    "texture": "#frame"
+                }
+            }
+        },
+        {
+            "name": "TopEast",
+            "from": [
+                14,
+                14,
+                2
+            ],
+            "to": [
+                16,
+                16,
+                14
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        0,
+                        2,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "east": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "east"
+                },
+                "south": {
+                    "uv": [
+                        14,
+                        0,
+                        16,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        14,
+                        2,
+                        16,
+                        14
+                    ],
+                    "texture": "#frame",
+                    "cullface": "up"
+                },
+                "down": {
+                    "uv": [
+                        14,
+                        2,
+                        16,
+                        14
+                    ],
+                    "texture": "#frame"
+                }
+            }
+        },
+        {
+            "name": "BottomNorth",
+            "from": [
+                2,
+                0,
+                0
+            ],
+            "to": [
+                14,
+                2,
+                2
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "north"
+                },
+                "east": {
+                    "uv": [
+                        14,
+                        14,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        0,
+                        14,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame"
+                },
+                "down": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "down"
+                }
+            }
+        },
+        {
+            "name": "BottomSouth",
+            "from": [
+                2,
+                0,
+                14
+            ],
+            "to": [
+                14,
+                2,
+                16
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "east": {
+                    "uv": [
+                        0,
+                        14,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "south"
+                },
+                "west": {
+                    "uv": [
+                        14,
+                        14,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "down": {
+                    "uv": [
+                        2,
+                        0,
+                        14,
+                        2
+                    ],
+                    "texture": "#frame",
+                    "cullface": "down"
+                }
+            }
+        },
+        {
+            "name": "BottomWest",
+            "from": [
+                0,
+                0,
+                2
+            ],
+            "to": [
+                2,
+                2,
+                14
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        14,
+                        14,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "east": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "south": {
+                    "uv": [
+                        0,
+                        14,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "west"
+                },
+                "up": {
+                    "uv": [
+                        0,
+                        2,
+                        2,
+                        14
+                    ],
+                    "texture": "#frame"
+                },
+                "down": {
+                    "uv": [
+                        0,
+                        2,
+                        2,
+                        14
+                    ],
+                    "texture": "#frame",
+                    "cullface": "down"
+                }
+            }
+        },
+        {
+            "name": "BottomEast",
+            "from": [
+                14,
+                0,
+                2
+            ],
+            "to": [
+                16,
+                2,
+                14
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        14,
+                        2,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "east": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame",
+                    "cullface": "east"
+                },
+                "south": {
+                    "uv": [
+                        14,
+                        14,
+                        16,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "west": {
+                    "uv": [
+                        2,
+                        14,
+                        14,
+                        16
+                    ],
+                    "texture": "#frame"
+                },
+                "up": {
+                    "uv": [
+                        14,
+                        2,
+                        16,
+                        14
+                    ],
+                    "texture": "#frame"
+                },
+                "down": {
+                    "uv": [
+                        14,
+                        2,
+                        16,
+                        14
+                    ],
+                    "texture": "#frame",
+                    "cullface": "down"
+                }
+            }
+        }
+    ]
+}

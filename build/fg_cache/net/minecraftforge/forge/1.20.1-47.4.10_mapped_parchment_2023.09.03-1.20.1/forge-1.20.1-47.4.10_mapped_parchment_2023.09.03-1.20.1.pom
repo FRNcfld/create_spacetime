@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>net.minecraftforge</groupId>
   <artifactId>forge</artifactId>
-  <version>1.20.1-47.4.10_mapped_parchment_2023.09.03-1.20.1_at_c80d179602d0d5a82653d420ac954adc00fc1393</version>
+  <version>1.20.1-47.4.10_mapped_parchment_2023.09.03-1.20.1_at_2b1ec8ba6972ef466851edaa9f00bed4c84f5778</version>
   <name>forge</name>
   <dependencies>
     <dependency>

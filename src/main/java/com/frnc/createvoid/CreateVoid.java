@@ -2,6 +2,7 @@ package com.frnc.createvoid;
 
 import com.frnc.createvoid.block.ModBlocks;
 import com.frnc.createvoid.block.entity.ModBlockEntities;
+import com.frnc.createvoid.config.CollectionBoxConfig;
 import com.frnc.createvoid.fluid.ModFluids;
 import com.frnc.createvoid.gui.ModMenuTypes;
 import com.frnc.createvoid.item.ModCreativeModeTabs;
@@ -14,12 +15,14 @@ import com.frnc.createvoid.sound.ModSounds;
 import com.frnc.createvoid.wateringrecipes.RecipeTypes;
 import com.frnc.createvoid.wateringrecipes.WateringBehaviour;
 import com.mojang.logging.LogUtils;
+import com.simibubi.create.api.stress.BlockStressValues;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -37,6 +40,8 @@ import org.slf4j.Logger;
  *       按物品 ID 分格保存并以掉落物形态渲染，主动吸取穿过它的掉落物。</li>
  *   <li><b>虚空维度与传送门</b>：与主世界 1:1 坐标的虚空维度；传送门按原版下界门实现，
  *       框架为 Create 的列车机壳，手持精密构件右键点燃，Create 的列车也能穿过往返。</li>
+ *   <li><b>收集箱</b>：旋转动力驱动的掉落物收集器，转速决定收集范围；27 格只出不进的
+ *       缓存，支持 Create 过滤器，并自动把物品转移至相邻容器。</li>
  *   <li><b>海带胶</b>：自定义流体，粘稠、不可被其他流体替换。</li>
  * </ul>
  */
@@ -55,6 +60,9 @@ public class CreateVoid {
 
     public CreateVoid(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+
+        // 收集箱的可配置数值（COMMON：客户端/服务端与护目镜提示共用同一份）
+        context.registerConfig(ModConfig.Type.COMMON, CollectionBoxConfig.SPEC);
 
         modEventBus.addListener(this::commonSetup);
 
@@ -83,6 +91,11 @@ public class CreateVoid {
 
         // Create 联动：把门方块注册进 PortalTrackProvider，让 Create 的列车能穿过传送门
         VoidPortalTrainTracks.register(event);
+
+        // 收集箱的应力影响。Create 以「1 RPM 的基础值」登记，实际消耗随转速缩放。
+        event.enqueueWork(() -> BlockStressValues.IMPACTS.register(
+                ModBlocks.COLLECTION_BOX.get(),
+                () -> CollectionBoxConfig.STRESS_IMPACT.get()));
 
         LOGGER.info("[CreateVoid] common setup done");
     }
