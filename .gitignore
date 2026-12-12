@@ -3,6 +3,9 @@ build/
 out/
 classes/
 
+# ===== 代码索引 / 分析缓存 =====
+.codegraph/
+
 # ===== Gradle =====
 .gradle/
 .gradlehome/

@@ -148,10 +148,10 @@ dependencies {
     /* other minecraft dependencies are here */
 
     // compile against the JEI API but do not include it at runtime
-    compileOnly(fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.20.0.134"))
-    compileOnly(fg.deobf("mezz.jei:jei-1.20.1-forge:15.20.0.134"))
+    compileOnly(fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.75.0.244"))
+    compileOnly(fg.deobf("mezz.jei:jei-1.20.1-forge:15.75.0.244"))
     // at runtime, use the full JEI jar for Forge
-    runtimeOnly(fg.deobf("mezz.jei:jei-1.20.1-forge:15.20.0.134"))
+    runtimeOnly(fg.deobf("mezz.jei:jei-1.20.1-forge:15.75.0.244"))
 
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
