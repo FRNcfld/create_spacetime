@@ -5,6 +5,7 @@ import com.frnc.createvoid.block.custom.CollectionBoxBlock;
 import com.frnc.createvoid.block.entity.CollectionBoxBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringRenderer;
@@ -21,6 +22,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
+import org.slf4j.Logger;
 
 import java.util.List;
 
@@ -46,6 +48,15 @@ public class CollectionBoxRenderer extends SafeBlockEntityRenderer<CollectionBox
 
     private static final RenderType GLOW_RENDER_TYPE =
             RenderType.entityTranslucentEmissive(GLOW_TEXTURE);
+
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    /**
+     * 短杆模型缺失时只告警一次：
+     * 资源重载窗口 / 世界刚载入或正在收尾的那几帧里 PartialModel 可能还没回填，
+     * 这种属于偶发；若正常游玩里也一直告警，说明模型根本没进烘焙表。
+     */
+    private static boolean warnedMissingShaft;
 
     public CollectionBoxRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -73,6 +84,20 @@ public class CollectionBoxRenderer extends SafeBlockEntityRenderer<CollectionBox
      */
     private static void renderInputShaft(CollectionBoxBlockEntity be, PoseStack ms,
                                          MultiBufferSource buffer, int light) {
+        // PartialModel.bakedModel 由 Flywheel 在 ModelEvent.BakingCompleted 里统一回填。
+        // 资源重载窗口、以及世界刚载入 / 正在收尾的那几帧里它可能仍是 null，
+        // 直接把它交给 CachedBuffers 会在 catnip 的 BakedModelBufferer 里 NPE：
+        //   Cannot invoke "BakedModel.getModelData(...)" because "model" is null
+        // （2026-12-12 19:16 的实际崩溃）。这里判空跳过着色，等模型回填后下一帧自然恢复。
+        if (CollectionBoxPartialModels.SHAFT_EIGHTH.get() == null) {
+            if (!warnedMissingShaft) {
+                warnedMissingShaft = true;
+                LOGGER.warn("[CreateVoid] 收集箱输入轴模型尚未烘焙 (PartialModel=null)，本帧跳过渲染；"
+                        + "若该告警在正常游玩中反复出现，说明 create_void:block/collection_box/shaft_eighth 没进烘焙表");
+            }
+            return;
+        }
+
         Direction facing = be.getBlockState().getValue(CollectionBoxBlock.FACING);
         SuperByteBuffer shaft = CachedBuffers.partialFacing(
                 CollectionBoxPartialModels.SHAFT_EIGHTH, be.getBlockState(), facing);

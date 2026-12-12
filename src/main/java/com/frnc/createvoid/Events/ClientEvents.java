@@ -100,6 +100,19 @@ public class ClientEvents {
     }
 
     /**
+     * 兜底：把收集箱输入轴的短杆模型显式登记为 additional model。
+     *
+     * <p>Flywheel 的 {@code PartialModelEventHandler} 会把 {@code PartialModel.ALL} 里的模型
+     * 登记进 {@code ModelEvent.RegisterAdditional}，这里再登记一次是幂等的（Set 去重）；
+     * 作用是万一那一拍没登记上，模型仍然会被烘焙，
+     * {@code CollectionBoxPartialModels.SHAFT_EIGHTH.get()} 才不会一直返回 null。</p>
+     */
+    @SubscribeEvent
+    public static void onRegisterAdditional(ModelEvent.RegisterAdditional event) {
+        event.register(CreateVoid.id("block/collection_box/shaft_eighth"));
+    }
+
+    /**
      * 让实体万象使用 Create 的连接纹理系统，但贴图取自本模组自己的资源：
      * 模型贴图是 entity_myriad，CTModel 按邻居自动切换到 entity_myriad_connected 图集。
      */
