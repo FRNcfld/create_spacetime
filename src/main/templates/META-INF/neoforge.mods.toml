@@ -1,0 +1,58 @@
+modLoader="javafml"
+
+loaderVersion="${loader_version_range}"
+
+license="${mod_license}"
+
+logoFile="assets/create_spacetime/Logo.png"
+
+[[mods]]
+
+modId="${mod_id}"
+
+version="${mod_version}"
+
+displayName="${mod_name}"
+
+authors="${mod_authors}"
+
+description='''
+${mod_description}
+'''
+
+[[mixins]]
+config="mixins.create_spacetime.json"
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="required"
+    versionRange="[6.0.11,6.1.0)"
+    ordering="NONE"
+    side="BOTH"
+
+# 可选依赖：加载后启用「小齿轮箱 + 铁构件 → 安山机械」的机械手装配配方，
+# 未加载时回退到「安山机壳 + 铁构件」的原配方。两条配方由 neoforge:mod_loaded
+# 条件互斥启用，见 data/create/recipe/deploying/andesite_machine*.json。
+[[dependencies.${mod_id}]]
+    modId="create_compressed"
+    type="optional"
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"

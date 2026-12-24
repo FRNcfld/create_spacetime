@@ -1,132 +1,30 @@
 plugins {
-    id 'eclipse'
-    id 'idea'
+    id 'java-library'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
-    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
+    id 'net.neoforged.moddev' version '2.0.147'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
 group = mod_group_id
 
-base {
-    archivesName = mod_id
-}
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
 
-// Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
-minecraft {
-    // The mappings can be changed at any time and must be in the following format.
-    // Channel:   Version:
-    // official   MCVersion             Official field/method names from Mojang mapping files
-    // parchment  YYYY.MM.DD-MCVersion  Open community-sourced parameter names and javadocs layered on top of official
-    //
-    // You must be aware of the Mojang license when using the 'official' or 'parchment' mappings.
-    // See more information here: https://github.com/MinecraftForge/MCPConfig/blob/master/Mojang.md
-    //
-    // Parchment is an unofficial project maintained by ParchmentMC, separate from MinecraftForge
-    // Additional setup is needed to use their mappings: https://parchmentmc.org/docs/getting-started
-    //
-    // Use non-default mappings at your own risk. They may not always work.
-    // Simply re-run your setup task after changing the mappings to update your workspace.
-    mappings channel: mapping_channel, version: mapping_version
-
-    // When true, this property will have all Eclipse/IntelliJ IDEA run configurations run the "prepareX" task for the given run configuration before launching the game.
-    // In most cases, it is not necessary to enable.
-    // enableEclipsePrepareRuns = true
-    // enableIdeaPrepareRuns = true
-
-    // This property allows configuring Gradle's ProcessResources task(s) to run on IDE output locations before launching the game.
-    // It is REQUIRED to be set to true for this template to function.
-    // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
-    copyIdeResources = true
-
-    // When true, this property will add the folder name of all declared run configurations to generated IDE run configurations.
-    // The folder name can be set on a run configuration using the "folderName" property.
-    // By default, the folder name of a run configuration is the name of the Gradle project containing it.
-    // generateRunFolders = true
-
-    // This property enables access transformers for use in development.
-    // They will be applied to the Minecraft artifact.
-    // The access transformer file can be anywhere in the project.
-    // However, it must be at "META-INF/accesstransformer.cfg" in the final mod jar to be loaded by Forge.
-    // This default location is a best practice to automatically put the file in the right place in the final jar.
-    // See https://docs.minecraftforge.net/en/latest/advanced/accesstransformers/ for more information.
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
-
-    // Default run configurations.
-    // These can be tweaked, removed, or duplicated as needed.
-    runs {
-        // applies to all the run configs below
-        configureEach {
-            workingDirectory project.file('run')
-
-            // Recommended logging data for a userdev environment
-            // The markers can be added/remove as needed separated by commas.
-            // "SCAN": For mods scan.
-            // "REGISTRIES": For firing of registry events.
-            // "REGISTRYDUMP": For getting the contents of all registries.
-            property 'forge.logging.markers', 'REGISTRIES'
-
-            // Recommended logging level for the console
-            // You can set various levels here.
-            // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
-            property 'forge.logging.console.level', 'debug'
-
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
-        }
-
-        client {
-            // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-            property 'forge.enabledGameTestNamespaces', mod_id
-
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-        }
-
-        server {
-            property 'forge.enabledGameTestNamespaces', mod_id
-            args '--nogui'
-        }
-
-        // This run config launches GameTestServer and runs all registered gametests, then exits.
-        // By default, the server will crash when no gametests are provided.
-        // The gametest system is also enabled by default for other run configs under the /test command.
-        gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
-        }
-
-        data {
-            // NOTE: this run config is currently non-functional for this mod.
-            // It exists because the ForgeGradle userdev template defines it, but the
-            // mod registers no DataProvider (the datagen package was removed — it
-            // conflicted with Create 6.0.8 and its output was never tracked).
-            // All blockstate / model / loot table / recipe / lang files are hand-written
-            // JSON under src/main/resources. Re-add a GatherDataEvent subscriber before
-            // relying on this config; until then it produces nothing.
-            workingDirectory project.file('run-data')
-
-            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-        }
-    }
+    exclude("src/generated/**/.cache")
 }
 
 repositories {
+    mavenCentral() // 补充部分传递依赖（log4j、commons-lang3 等）
 
-    mavenCentral() // 补充部分传递依赖（log4j、commons-lang3 等），避免只依赖 maven.minecraftforge.net
-    maven { url = "https://repo.spongepowered.org/maven" } // Mixin 注解处理器（org.spongepowered:mixin:processor）
+    maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
+    maven { url = "https://maven.gegy.dev" } // Registrate
+    maven { url = "https://maven.ithundxr.dev/mirror" } // Registrate（备用仓库）
 
-    maven {
-        // location of the maven that hosts JEI files before January 2023
-        name = "Progwml6's maven"
-        url = "https://dvs1.progwml6.com/files/maven/"
-    }
     maven {
         // location of the maven that hosts JEI files since January 2023
         name = "Jared's maven"
@@ -137,166 +35,131 @@ repositories {
         name = "ModMaven"
         url = "https://modmaven.dev"
     }
+}
 
-    maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
-    maven { url = "https://maven.ithundxr.dev/mirror" } // Registrate
-    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // ForgeConfigAPIPort
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    accessTransformers {
+        from 'src/main/resources/META-INF/accesstransformer.cfg'
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
+    // Create 1.21.1 (NeoForge)
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}") { transitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+    compileOnly("com.tterrag.registrate:Registrate:${registrate_version}")
 
-    /* other minecraft dependencies are here */
+    // JEI：编译只依赖 API，运行时加载完整 mod
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
+    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
-    // compile against the JEI API but do not include it at runtime
-    compileOnly(fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.75.0.244"))
-    compileOnly(fg.deobf("mezz.jei:jei-1.20.1-forge:15.75.0.244"))
-    // at runtime, use the full JEI jar for Forge
-    runtimeOnly(fg.deobf("mezz.jei:jei-1.20.1-forge:15.75.0.244"))
-
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-
-    implementation(fg.deobf("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false })
-    implementation(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"))
-    compileOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"))
-    runtimeOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}"))
-    implementation(fg.deobf("com.tterrag.registrate:Registrate:${registrate_version}"))
+    // MixinExtras
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
-    implementation("io.github.llamalad7:mixinextras-forge:0.4.1")
-
-    // Mixin 注解处理器：编译时生成 create_void.refmap.json 并自动打进 jar。
-    // 版本必须与 Forge 内置的 Mixin 一致（1.20.1 为 0.8.5）。
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    implementation("io.github.llamalad7:mixinextras-neoforge:0.4.1")
 }
 
-// This block of code expands all declared replace properties in the specified resource targets.
-// A missing property will result in an error. Properties are expanded using ${} Groovy notation.
-// When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
-// See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
 // gradle.properties 由 java.util.Properties 按 ISO-8859-1 解码（JDK 的规范行为，
-// 与文件本身是不是 UTF-8 无关），其中的中文在内存里就已成乱码；processResources
-// 再以 UTF-8 把它写进 mods.toml，于是 jar 内的 displayName/description 变成
-// 双重编码的乱码（"虚" 的 E8 99 9A 被写成 C3 A8 C2 99 C2 9A）。
-// 这里按 UTF-8 重新读一份，只取含中文的两个键。
+// 与文件本身是不是 UTF-8 无关），其中的中文在内存里就已成乱码；
+// 这里按 UTF-8 重新读一份，只取含中文的两个键，避免 mods.toml 里的中文乱码。
 def utf8Props = new Properties()
 file('gradle.properties').withInputStream { utf8Props.load(new InputStreamReader(it, java.nio.charset.StandardCharsets.UTF_8)) }
-def modNameUtf8 = utf8Props.getProperty('mod_name', mod_name)
-def modDescriptionUtf8 = utf8Props.getProperty('mod_description', mod_description)
 
-tasks.named('processResources', ProcessResources).configure {
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
-            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-            forge_version: forge_version, forge_version_range: forge_version_range,
-            loader_version_range: loader_version_range,
-            mod_id: mod_id, mod_name: modNameUtf8, mod_license: mod_license, mod_version: mod_version,
-            mod_authors: mod_authors, mod_description: modDescriptionUtf8,
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : utf8Props.getProperty('mod_name', mod_name),
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : utf8Props.getProperty('mod_description', mod_description),
     ]
     inputs.properties replaceProperties
-
-    // ProcessResources 默认用平台字符集读写被过滤的文件：默认 GBK 的 JDK 17（其他
-    // Windows 机器、CI）会把 mods.toml 里的中文注释写成 '?'。显式钉死 UTF-8。
     filteringCharset = 'UTF-8'
-
-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
-    }
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
 }
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
 
-// Mixin AP 在编译时从 classpath 的 resources 中发现 mixins.create_void.json，
-// 因此必须保证 processResources 先于 compileJava 执行，否则不会生成 refmap。
-tasks.named('compileJava').configure {
-    dependsOn tasks.named('processResources')
-}
-
-// Example for how to get properties into the manifest for reading at runtime.
-tasks.named('jar', Jar).configure {
-    manifest {
-        attributes([
-                'Specification-Title'     : mod_id,
-                'Specification-Vendor'    : mod_authors,
-                'Specification-Version'   : '1', // We are version 1 of ourselves
-                'Implementation-Title'    : project.name,
-                'Implementation-Version'  : project.jar.archiveVersion,
-                'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                'MixinConfigs'            : 'mixins.create_void.json'
-        ])
-    }
-
-    // This is the preferred method to reobfuscate your jar file
-    finalizedBy 'reobfJar'
-}
-
-// However if you are in a multi-project build, dev time needs unobfed jar files, so you can delay the obfuscation until publishing by doing:
-// tasks.named('publish').configure {
-//     dependsOn 'reobfJar'
-// }
-
-// Example configuration to allow publishing using the maven-publish plugin
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            artifact jar
+            from components.java
         }
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/mcmodsrepo"
+            url "file://${project.projectDir}/repo"
         }
-    }
-}
-
-// Mixin AP 需要 MCP→SRG 方向的旧 .srg 格式映射文件，否则报
-// "Unable to locate obfuscation mapping for @Inject target ..."。
-// ForgeGradle 只生成 SRG→MCP 的 output.srg（旧格式）和 MCP→SRG 的 output.tsrg（tsrg2 格式，
-// Mixin 的 MappingProviderSrg 解析不了）。因此把 output.srg 的两列对调，生成 MCP→SRG 旧格式。
-def mixinSrgFile = file("${buildDir}/createMcpToSrg/output_mcp2srg.srg")
-tasks.register('generateMixinSrgMapping') {
-    dependsOn 'createSrgToMcp'
-    def src = file("${buildDir}/createSrgToMcp/output.srg")
-    inputs.file(src)
-    outputs.file(mixinSrgFile)
-    doLast {
-        mixinSrgFile.parentFile.mkdirs()
-        def reader = new BufferedReader(new FileReader(src))
-        def writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(mixinSrgFile), java.nio.charset.StandardCharsets.UTF_8))
-        String line
-        while ((line = reader.readLine()) != null) {
-            if (line.startsWith('MD: ') || line.startsWith('FD: ')) {
-                def p = line.split(' ', 5)
-                if (p.length == 5) {
-                    // 带描述符：MD: a desc b desc -> MD: b desc a desc
-                    writer.write("${p[0]} ${p[3]} ${p[4]} ${p[1]} ${p[2]}\n")
-                } else if (p.length == 3) {
-                    // 不带描述符：MD: a b -> MD: b a
-                    writer.write("${p[0]} ${p[2]} ${p[1]}\n")
-                } else {
-                    writer.write(line + "\n")
-                }
-            } else if (line.startsWith('CL: ')) {
-                def p = line.split(' ', 3)
-                writer.write("CL: ${p[2]} ${p[1]}\n")
-            } else {
-                writer.write(line + "\n")
-            }
-        }
-        reader.close()
-        writer.close()
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-
-    // 给 Mixin 注解处理器提供 MCP→SRG 映射（旧 .srg 格式），
-    // 并显式指定 refmap 输出位置（写到 resources/main，随 jar 打包）。
-    options.compilerArgs += [
-        "-AreobfSrgFile=${mixinSrgFile.absolutePath}",
-        "-AoutRefMapFile=${buildDir}/resources/main/create_void.refmap.json",
-    ]
+    options.encoding = 'UTF-8'
 }
 
-// 确保生成映射文件后再编译（generateMixinSrgMapping 依赖 createSrgToMcp/output.srg，
-// 后者由 ForgeGradle 的 MC 准备阶段生成）。
-tasks.named('compileJava').configure {
-    dependsOn tasks.named('generateMixinSrgMapping')
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
 }

@@ -1,0 +1,22 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "create_compressed:cogwheel_block"
+    },
+    {
+      "item": "create_spacetime:iron_mechanism"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_spacetime:andesite_machine"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_compressed"
+    }
+  ]
+}

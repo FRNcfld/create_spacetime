@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.frnc.spacetime.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.frnc.spacetime.mixin.MixinPlugin",
+  "mixins": [
+    "FluidManipulationBehaviourMixin"
+  ],
+  "client": [
+    "GuiPortalOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

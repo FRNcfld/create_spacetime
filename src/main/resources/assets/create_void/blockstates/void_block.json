@@ -1,6 +1,0 @@
-{
-  "variants": {
-    "axis=x": { "model": "create_void:block/void_block_x" },
-    "axis=z": { "model": "create_void:block/void_block_z" }
-  }
-}

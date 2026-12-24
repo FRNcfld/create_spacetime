@@ -1,9 +1,9 @@
-# 虚空科技 (CreateVoid)
+# 机械动力：时空学 (Create: Spacetime)
 
-Minecraft **1.20.1 / Forge** 模组，[Create 机械动力](https://github.com/Creators-of-Create/Create) 的体验优化附属。
+Minecraft **1.21.1 / NeoForge** 模组，[Create 机械动力](https://github.com/Creators-of-Create/Create) 的体验优化附属。
 
-- **modId**: `create_void`
-- **前置**: Create `6.0.8` ~ `6.1.0`（必装）、Forge `47.x`、Minecraft `1.20.1`
+- **modId**: `create_spacetime`
+- **前置**: Create `6.0.11` ~ `6.1.0`（必装）、NeoForge `21.1.251+`、Minecraft `1.21.1`
 - **许可**: MIT
 
 ## 内容
@@ -32,7 +32,7 @@ Minecraft **1.20.1 / Forge** 模组，[Create 机械动力](https://github.com/C
 - 比较器输出 = 被禁用槽的数量
 
 ### 3. 虚空维度与传送门
-虚空维度 `create_void:void` 与主世界 **1 : 1** 坐标（`coordinate_scale = 1.0`），平坦地形。
+虚空维度 `create_spacetime:void` 与主世界 **1 : 1** 坐标（`coordinate_scale = 1.0`），平坦地形。
 
 传送门**按原版下界门逐方法实现**：形状检测、生命周期、渲染都对齐原版
 `PortalShape` / `NetherPortalBlock` 的同一套做法。只有两点不同：
@@ -49,7 +49,7 @@ Minecraft **1.20.1 / Forge** 模组，[Create 机械动力](https://github.com/C
 
 - **门幕纹理**沿用原版下界门那张菱形编织纹，只把配色换成蓝色
   （B 通道恒定 244，R/G 随亮度走），因此花纹与下界门逐像素一致
-- **粒子**是本 mod 自己的 `create_void:void_portal`：外形继承原版 `PortalParticle`，
+- **粒子**是本 mod 自己的 `create_spacetime:void_portal`：外形继承原版 `PortalParticle`，
   只覆写取色系数（蓝通道满值、红绿压到 `f * 0.2`，原版下界门是 `f * 0.9 / f * 0.3 / f`）
 - **进门时的屏幕扭曲**用 `GuiPortalOverlayMixin` 换成了本门自己的贴图。
   原版 `Gui#renderPortalOverlay` 把方块写死成 `Blocks.NETHER_PORTAL`，
@@ -102,10 +102,10 @@ Minecraft **1.20.1 / Forge** 模组，[Create 机械动力](https://github.com/C
 
 四台机械都可以在**切石机**上切回构成它的 Create 部件 —— 是一条回收路径：
 
-- `create_void:andesite_machine` → `create:cogwheel`、`create:gearbox` …（38 条）
-- `create_void:brass_machine` → `create:deployer`、`create:mechanical_arm` …（15 条）
-- `create_void:copper_machine` → `create:fluid_pipe`、`create:spout` …（18 条）
-- `create_void:redstone_machine` → `minecraft:piston`、`minecraft:observer` …（14 条）
+- `create_spacetime:andesite_machine` → `create:cogwheel`、`create:gearbox` …（38 条）
+- `create_spacetime:brass_machine` → `create:deployer`、`create:mechanical_arm` …（15 条）
+- `create_spacetime:copper_machine` → `create:fluid_pipe`、`create:spout` …（18 条）
+- `create_spacetime:redstone_machine` → `minecraft:piston`、`minecraft:observer` …（14 条）
 
 共 85 条，按**产物的命名空间**分子目录存放：
 
@@ -124,7 +124,7 @@ Minecraft **1.20.1 / Forge** 模组，[Create 机械动力](https://github.com/C
 需要 **JDK 17**。
 
 ```bash
-./gradlew build          # 产物在 build/libs/create_void-<version>.jar
+./gradlew build          # 产物在 build/libs/create_spacetime-<version>.jar
 ./gradlew runClient      # 启动开发客户端
 ```
 
@@ -142,8 +142,8 @@ Minecraft **1.20.1 / Forge** 模组，[Create 机械动力](https://github.com/C
 ## 项目结构
 
 ```
-src/main/java/com/frnc/createvoid/
-├── CreateVoid.java          入口：注册表 / 事件 / 网络通道
+src/main/java/com/frnc/spacetime/
+├── CreateSpacetime.java          入口：注册表 / 事件 / 网络通道
 ├── Events/                  客户端事件订阅（界面注册、粒子提供方）
 ├── block/                   机械方块、自动合成器、VoxelShapes 碰撞箱
 ├── block/entity/            CrafterBlockEntity（合成、禁用/锁定槽、物品能力）

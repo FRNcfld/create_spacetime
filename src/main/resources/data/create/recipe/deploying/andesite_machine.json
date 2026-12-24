@@ -1,0 +1,25 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "create_spacetime:iron_mechanism"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_spacetime:andesite_machine"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create_compressed"
+      }
+    }
+  ]
+}
