@@ -1,0 +1,65 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:brass_casing"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "create_spacetime:brass_machine"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_spacetime:incomplete_brass_machine"
+        },
+        {
+          "item": "create:electron_tube"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_spacetime:incomplete_brass_machine"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_spacetime:incomplete_brass_machine"
+        },
+        {
+          "item": "create_spacetime:iron_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_spacetime:incomplete_brass_machine"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_spacetime:incomplete_brass_machine"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_spacetime:incomplete_brass_machine"
+        }
+      ]
+    }
+  ],
+  "transitionalItem": {
+    "item": "create_spacetime:incomplete_brass_machine"
+  }
+}

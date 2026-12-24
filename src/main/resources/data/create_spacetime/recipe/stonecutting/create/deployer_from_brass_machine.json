@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "create_spacetime:brass_machine"
+  },
+  "result": {
+    "id": "create:deployer",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "block.crafter.craft": {
+    "subtitle": "subtitles.create_spacetime.block.crafter.craft",
+    "sounds": [
+      "create_spacetime:block/crafter_craft"
+    ]
+  },
+  "block.crafter.fail": {
+    "subtitle": "subtitles.create_spacetime.block.crafter.fail",
+    "sounds": [
+      "create_spacetime:block/crafter_fail"
+    ]
+  }
+}

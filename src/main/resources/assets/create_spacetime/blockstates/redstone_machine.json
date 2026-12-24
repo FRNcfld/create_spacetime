@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "create_spacetime:block/redstone_machine" }
+  }
+}

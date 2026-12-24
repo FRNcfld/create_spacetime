@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "create_spacetime:copper_machine"
+  },
+  "result": {
+    "id": "create:fluid_valve",
+    "count": 1
+  }
+}

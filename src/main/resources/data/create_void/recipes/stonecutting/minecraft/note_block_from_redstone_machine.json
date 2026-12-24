@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "count": 1,
-  "ingredient": {
-    "item": "create_void:redstone_machine"
-  },
-  "result": "minecraft:note_block"
-}

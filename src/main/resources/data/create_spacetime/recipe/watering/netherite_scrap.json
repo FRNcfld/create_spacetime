@@ -1,0 +1,20 @@
+{
+  "type": "create_spacetime:watering",
+  "dropAsItem": true,
+  "ingredients": [
+    {
+      "item": "minecraft:ancient_debris"
+    },
+    {
+      "fluid": "minecraft:lava",
+      "amount": 250,
+      "type": "neoforge:single"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "minecraft:netherite_scrap"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "create_spacetime:andesite_machine",
+    "create_spacetime:copper_machine",
+    "create_spacetime:brass_machine",
+    "create_spacetime:redstone_machine",
+    "create_spacetime:crafter"
+  ]
+}
